@@ -1,0 +1,10 @@
+{
+  "user@example.com": {
+    "name": "user",
+    "password": "scrypt:32768:8:1$NQI3QiJA2xLJzM6t$53a2ed61265b0208965ae09a1cd4879821141258439f1cc23829610ef2e012410d6c321785987694f149537983249d07ecd667285dbb6707379c8da14ab4931a"
+  },
+  "jaintisha880@gmail.com": {
+    "name": "Tisha",
+    "password": "scrypt:32768:8:1$7Wf7YBa0zocDv1rM$692de47f528fdcdd202e356c6574ab7ec5cddd4284cc4d778cad9a130dc6d454034a82150705af5fb5308158a2e5623873cc09a7058b786fdc8dd77373c7b99a"
+  }
+}

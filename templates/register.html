@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Visiontalk</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/visiontalk-logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="brand brand-center">
+                <img src="{{ url_for('static', filename='img/visiontalk-logo.png') }}" alt="Visiontalk logo" class="brand-logo" onerror="this.style.display='none'">
+                <span class="brand-name">Visiontalk</span>
+            </div>
+            <h1 class="auth-title">Create account</h1>
+            <p class="auth-subtitle">Join and start building.</p>
+            <form id="registerForm" class="login-form">
+                <label for="name">Name (optional)</label>
+                <input type="text" id="name" name="name" placeholder="Your name">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="user@example.com" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+                <label for="confirm">Confirm password</label>
+                <input type="password" id="confirm" name="confirm" placeholder="Repeat password" minlength="8" required>
+                <button type="submit" class="primary-btn">Register</button>
+                <div id="registerError" class="oauth-error" style="display:none;"></div>
+                <div class="auth-switch">Already have an account? <a href="/login">Sign in</a></div>
+            </form>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

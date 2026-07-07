@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visiontalk - AI Assistant</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/visiontalk-logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="index-page">
+    <div class="workspace-shell">
+        <header class="topbar">
+            <div class="brand-line">
+                <img src="{{ url_for('static', filename='img/visiontalk-logo.png') }}" alt="Visiontalk logo" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-stack">
+                    <span class="brand-name">Visiontalk</span>
+                    <span class="brand-tagline">Vision-first workspace</span>
+                </div>
+            </div>
+            <div class="top-actions">
+                <div class="status-chip">
+                    <span class="status-dot"></span>
+                    <span id="userDisplay">Authenticated</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <section class="hero-row">
+            <div class="hero-copy">
+                <p class="eyebrow">Computer vision assistant</p>
+                <h1>Understand images and video fast.</h1>
+                <p class="muted">Upload, pick an action, get crisp results with OCR baked in.</p>
+                <div class="pill-row">
+                    <span class="pill">OCR enabled</span>
+                    <span class="pill">YOLO fallback</span>
+                    <span class="pill">JWT secured</span>
+                </div>
+            </div>
+            <div class="hero-card">
+                <p class="eyebrow">Quick steps</p>
+                <ol class="hero-steps">
+                    <li>Upload a photo or video.</li>
+                    <li>Select Summarize, Human Detection, or Object Detection.</li>
+                    <li>Review the annotated result and narrative.</li>
+                </ol>
+                <div class="mini-note">Tip: Keep videos short for faster processing.</div>
+            </div>
+        </section>
+
+        <div class="workspace-grid">
+            <section class="chat-card">
+                <div class="board-header">
+                    <div>
+                        <h2 class="board-title">Session stream</h2>
+                        <p class="muted small">Uploads and responses appear here.</p>
+                    </div>
+                    <div class="input-actions top-input-actions">
+                        <button class="action-btn" id="uploadBtn" title="Upload photo or video">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                            </svg>
+                        </button>
+                        <input type="file" id="fileInput" accept="image/*,video/*" style="display: none;">
+                        
+                        <button class="action-btn" id="actionMenuBtn" title="Choose action">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                        
+                        <div class="action-menu" id="actionMenu">
+                            <button class="action-option" data-action="summarize">Summarize</button>
+                            <button class="action-option" data-action="human_detection">Human Detection</button>
+                            <button class="action-option" data-action="object_detection">Object Detection</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selected-action" id="selectedAction" style="display: none;">
+                    <span>Action: <strong id="actionName"></strong></span>
+                    <button id="clearActionBtn">×</button>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <p>Welcome! Upload a photo or video and choose an action to get started.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="quick-strip">
+            <div class="chip-btn" role="button">Summaries</div>
+            <div class="chip-btn" role="button">Human detect</div>
+            <div class="chip-btn" role="button">Object detect</div>
+            <div class="micro-note">Drop files anywhere to start.</div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+
